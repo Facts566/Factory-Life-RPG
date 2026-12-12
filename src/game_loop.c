@@ -10,8 +10,8 @@ Texture2D player_tex;
 Texture2D background_tex;
 
 void Game_Loop() {
-    player_tex = LoadTexture("player.png");
-    background_tex = LoadTexture("background.png");
+    player_tex = LoadTexture("resources/player.png");
+    background_tex = LoadTexture("resources/background.png");
 
     int tilesY = GetScreenHeight() / background_tex.height + 1;
     int tilesX = GetScreenWidth() / background_tex.width + 1;

@@ -1,1 +1,1 @@
-# LangCRPG# LangCRPG
+# LangCRPG

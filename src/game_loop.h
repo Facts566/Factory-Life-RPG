@@ -11,7 +11,4 @@ typedef struct Player {
     Texture2D player_tex;
 } Player;
 
-extern const float speed;
-extern float delta_time;
-
 #endif

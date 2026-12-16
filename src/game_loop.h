@@ -5,8 +5,12 @@
 
 void Game_Loop();
 
-extern Vector2 player_pos;
-extern Vector2 player_velocity;
+typedef struct Player {
+    Vector2 player_pos;
+    Vector2 player_velocity;
+    Texture2D player_tex;
+} Player;
+
 extern const float speed;
 extern float delta_time;
 

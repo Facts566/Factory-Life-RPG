@@ -5,6 +5,7 @@
 
 void Game_Loop();
 
+// Player
 typedef struct Player {
     Vector2 player_pos;
     Vector2 player_velocity;

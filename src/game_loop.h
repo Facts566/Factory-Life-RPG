@@ -6,10 +6,16 @@
 void Game_Loop();
 
 // Player
-typedef struct Player {
+typedef struct {
     Vector2 player_pos;
     Vector2 player_velocity;
     Texture2D player_tex;
 } Player;
+
+// Game object
+typedef struct {
+    Rectangle object_collision;
+    Texture2D object_tex;
+} GameObject;
 
 #endif

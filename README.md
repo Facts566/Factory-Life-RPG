@@ -32,7 +32,6 @@ Factory Life — это медитативная ролевая игра о ру
 git clone https://github.com/your-username/factory-life-rpg.git
 cd factory-life-rpg
 make
-./main
 ```
 # Зависимости:
 GCC

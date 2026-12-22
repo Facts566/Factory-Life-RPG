@@ -9,7 +9,9 @@ void Game_Loop();
 typedef struct {
     Vector2 player_pos;
     Vector2 player_velocity;
-    Texture2D player_tex;
+    Texture2D player_front;
+    Texture2D player_back;
+    Texture2D player_side;
 } Player;
 
 // Game object

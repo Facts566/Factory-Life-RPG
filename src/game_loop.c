@@ -5,6 +5,7 @@
 const float SPEED = 350.0f;
 
 float delta_time = 0.0f;
+int anim_key = 0;
 Texture2D floor_tex;
 Texture2D chair_tex;
 
@@ -14,25 +15,30 @@ Rectangle PlayerCollision(void) {
     return (Rectangle) {
         player.player_pos.x,
         player.player_pos.y,
-        (float)player.player_tex.width,   
-        (float)player.player_tex.height    
+        (float)player.player_front.width,   
+        (float)player.player_front.height    
     };
 };
 
 void Game_Loop() {
     // Textures
-    player.player_tex = LoadTexture("resources/player_front.png");
+    player.player_front = LoadTexture("resources/player_front.png");
+    player.player_back = LoadTexture("resources/player_back.png");
+    player.player_side = LoadTexture("resources/player_side.png");
+
     floor_tex = LoadTexture("resources/floor.png");
     chair_tex = LoadTexture("resources/chair.png");
-    chair_tex.width *= 2;
-    chair_tex.height *= 2;
-    player.player_tex.width *= 2;
-    player.player_tex.height *= 2;
 
     // All objects in game
     GameObject objects[] = {
         {{500, 500, (float)chair_tex.width, (float)chair_tex.height}, chair_tex},
         {{100, 100, (float)chair_tex.width, (float)chair_tex.height}, chair_tex}
+    };
+
+    Texture2D player_animations[] = {
+        player.player_front, 
+        player.player_back, 
+        player.player_side
     };
 
     // Objects count = count all bytes of array / count bytes of one element
@@ -56,6 +62,8 @@ void Game_Loop() {
 
         // Player movement X
         player.player_pos.x += player.player_velocity.x;
+        if(player.player_velocity.x != 0) anim_key = 2;
+
         for(int i = 0; i < objects_count; i++) {
             if(CheckCollisionRecs(PlayerCollision(), objects[i].object_collision)) {
                 player.player_pos.x -= player.player_velocity.x;
@@ -67,12 +75,15 @@ void Game_Loop() {
         if(player.player_pos.x < 0) {
             player.player_pos.x = 0;
         }
-        if(player.player_pos.x > GetScreenWidth() - player.player_tex.width) {
-            player.player_pos.x = GetScreenWidth() - player.player_tex.width;
+        if(player.player_pos.x > GetScreenWidth() - player.player_front.width) {
+            player.player_pos.x = GetScreenWidth() - player.player_front.width;
         }
 
         // Player movement Y
         player.player_pos.y += player.player_velocity.y;
+        if(player.player_velocity.y < 0) anim_key = 1;
+        else if(player.player_velocity.y > 0) anim_key = 0;
+
         for(int i = 0; i < objects_count; i++) {
             if(CheckCollisionRecs(PlayerCollision(), objects[i].object_collision)) {
                 player.player_pos.y -= player.player_velocity.y;
@@ -84,9 +95,11 @@ void Game_Loop() {
         if(player.player_pos.y < 0) {
             player.player_pos.y = 0;
         }
-        if(player.player_pos.y > GetScreenHeight() - player.player_tex.height) {
-            player.player_pos.y = GetScreenHeight() - player.player_tex.height;
+        if(player.player_pos.y > GetScreenHeight() - player.player_front.height) {
+            player.player_pos.y = GetScreenHeight() - player.player_front.height;
         }
+
+        if(player.player_velocity.x == 0 && player.player_velocity.y == 0) anim_key = 0;
 
         BeginDrawing();
             ClearBackground(GRAY);
@@ -99,12 +112,14 @@ void Game_Loop() {
             for(int i = 0; i < objects_count; i++) {
                 DrawTexture(objects[i].object_tex, (int)objects[i].object_collision.x, (int)objects[i].object_collision.y, WHITE);
             }
-            DrawTexture(player.player_tex, player.player_pos.x, player.player_pos.y, WHITE);
+            DrawTexture(player_animations[anim_key], player.player_pos.x, player.player_pos.y, WHITE);
         EndDrawing();
     }
 
     // Memory freeing
-    UnloadTexture(player.player_tex);
+    UnloadTexture(player.player_front);
+    UnloadTexture(player.player_back);
+    UnloadTexture(player.player_side);
     UnloadTexture(floor_tex);
     UnloadTexture(chair_tex);
 }

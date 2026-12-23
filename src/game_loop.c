@@ -7,7 +7,8 @@ const float SPEED = 350.0f;
 float delta_time = 0.0f;
 int anim_key = 0;
 Texture2D floor_tex;
-Texture2D chair_tex;
+Texture2D table_tex;
+Texture2D wardrobe_tex;
 
 Player player = {0};
 
@@ -26,13 +27,16 @@ void Game_Loop() {
     player.player_back = LoadTexture("resources/player_back.png");
     player.player_side = LoadTexture("resources/player_side.png");
 
+    player.player_pos = (Vector2){GetScreenWidth() / 2, GetScreenHeight() / 2};
+
     floor_tex = LoadTexture("resources/floor.png");
-    chair_tex = LoadTexture("resources/chair.png");
+    table_tex = LoadTexture("resources/table.png");
+    wardrobe_tex = LoadTexture("resources/wardrobe.png");
 
     // All objects in game
     GameObject objects[] = {
-        {{500, 500, (float)chair_tex.width, (float)chair_tex.height}, chair_tex},
-        {{100, 100, (float)chair_tex.width, (float)chair_tex.height}, chair_tex}
+        {{100, 100, (float)table_tex.width, (float)table_tex.height}, table_tex},
+        {{500, 0, (float)wardrobe_tex.width, (float)wardrobe_tex.height}, wardrobe_tex},
     };
 
     Texture2D player_animations[] = {
@@ -103,7 +107,7 @@ void Game_Loop() {
 
         BeginDrawing();
             ClearBackground(GRAY);
-            // Floor fill
+            // Floor fi
             for(int y = 0; y < tilesY; y++) {
                 for(int x = 0; x < tilesX; x++) {
                     DrawTexture(floor_tex, x * floor_tex.width, y * floor_tex.height, WHITE);
@@ -121,5 +125,6 @@ void Game_Loop() {
     UnloadTexture(player.player_back);
     UnloadTexture(player.player_side);
     UnloadTexture(floor_tex);
-    UnloadTexture(chair_tex);
+    UnloadTexture(table_tex);
+    UnloadTexture(wardrobe_tex);
 }
